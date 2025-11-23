@@ -82,3 +82,8 @@ Deseja também rotacionar ou animar o cubo?
 ---
 
 HyperLGBT: similaridade entre conceitos já existentes e as identidades próprias de cada um, podendo clusterizar depois.
+
+---
+
+- [ ] Fazer um chart que me permita selecionar qual dimensão quero ver
+  - X, Y, Z, R, G, B, Tempo
