@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cada pessoa é uma forma num espaço de muitas dimensões. / Every person is a shape in a space of many dimensions." />
+    <title>Hiper-LGBT</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23e40303'/><stop offset='.33' stop-color='%23ffed00'/><stop offset='.66' stop-color='%23008026'/><stop offset='1' stop-color='%23732982'/></linearGradient></defs><path d='M16 2 29 9.5v13L16 30 3 22.5v-13z' fill='url(%23g)'/></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <h1>Hiper-LGBT</h1>
+        <p class="tagline" data-i18n="tagline"></p>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="me" data-i18n="tab.me"></button>
+        <button type="button" role="tab" data-tab="compare" data-i18n="tab.compare"></button>
+        <button type="button" role="tab" data-tab="about" data-i18n="tab.about"></button>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt">PT</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- My polytope -->
+      <section id="tab-me" class="tab-panel layout-me" role="tabpanel">
+        <div class="panel questionnaire-panel">
+          <h2 data-i18n="q.title"></h2>
+          <p class="hint" data-i18n="q.intro"></p>
+          <details class="reference">
+            <summary data-i18n="q.reference"></summary>
+            <img class="cookie" alt="Biscoito do Gênero" loading="lazy" />
+          </details>
+          <div id="questionnaire"></div>
+        </div>
+
+        <div class="viz-column">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 data-i18n="viz.title"></h2>
+              <div class="playback">
+                <button type="button" id="play" class="btn"></button>
+                <label class="speed"><span data-i18n="viz.speed"></span>
+                  <input type="range" id="speed" min="0.25" max="3" step="0.25" value="1" />
+                </label>
+              </div>
+            </div>
+            <div id="scene" class="scene"></div>
+            <p class="hint center" data-i18n="viz.hint"></p>
+            <p class="mapping-title" data-i18n="viz.mapping"></p>
+            <div id="mapping" class="mapping"></div>
+          </div>
+
+          <div class="panel">
+            <h2 data-i18n="viz.parallel"></h2>
+            <p class="hint" data-i18n="viz.parallelHint"></p>
+            <svg id="parallel" class="parallel" role="img" aria-label="Parallel coordinates"></svg>
+          </div>
+
+          <div class="panel">
+            <h2 data-i18n="export.title"></h2>
+            <p class="hint" data-i18n="export.intro"></p>
+            <input id="code" class="code" type="text" readonly aria-label="Code" />
+            <div class="row">
+              <button type="button" id="copy-code" class="btn" data-i18n="export.copyCode"></button>
+              <button type="button" id="copy-link" class="btn" data-i18n="export.copyLink"></button>
+              <button type="button" id="reset" class="btn ghost" data-i18n="export.reset"></button>
+            </div>
+            <div class="row">
+              <input id="load-input" class="code" type="text" data-i18n-placeholder="export.paste" aria-label="Load" />
+              <button type="button" id="load" class="btn" data-i18n="export.load"></button>
+            </div>
+            <p id="load-error" class="error" hidden data-i18n="export.invalid"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compare -->
+      <section id="tab-compare" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel">
+          <h2 data-i18n="cmp.title"></h2>
+          <p class="hint" data-i18n="cmp.intro"></p>
+          <div class="compare-inputs">
+            <label class="person person-a">
+              <span class="person-head"><span data-i18n="cmp.a"></span>
+                <button type="button" class="link-btn" data-use-mine="a" data-i18n="cmp.useMine"></button></span>
+              <textarea id="code-a" rows="3" data-i18n-placeholder="export.paste"></textarea>
+            </label>
+            <label class="person person-b">
+              <span class="person-head"><span data-i18n="cmp.b"></span>
+                <button type="button" class="link-btn" data-use-mine="b" data-i18n="cmp.useMine"></button></span>
+              <textarea id="code-b" rows="3" data-i18n-placeholder="export.paste"></textarea>
+            </label>
+          </div>
+        </div>
+        <div id="compare-results"></div>
+        <div class="panel" id="compare-chart-panel" hidden>
+          <h2 data-i18n="viz.parallel"></h2>
+          <svg id="parallel-compare" class="parallel" role="img" aria-label="Parallel coordinates"></svg>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="tab-about" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel about">
+          <h2 data-i18n="about.title"></h2>
+          <div data-i18n-html="about.body"></div>
+          <figure>
+            <img class="cookie" alt="Biscoito do Gênero" loading="lazy" />
+            <figcaption data-i18n="about.cookieCredit"></figcaption>
+          </figure>
+          <p><a href="https://github.com/jvfd3/Hiper-LGBT" data-i18n="about.source"></a></p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
